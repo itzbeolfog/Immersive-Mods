@@ -60,14 +60,256 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-con
 @media(max-width:800px){.festive-spotlight{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.festive-copy{padding:24px}.festive-feature-art{min-height:320px}.festive-cards{gap:10px}.festive-card-copy{padding:12px}.festive-card-copy h3{font-size:17px}}
 @media(max-width:620px){.festive-spotlight,.festive-feature{grid-template-columns:1fr}.festive-poster{grid-row:1;min-height:0;aspect-ratio:1.35}.festive-poster:after{background:linear-gradient(0deg,#25141b,transparent 24%)}.festive-copy{padding:22px}.festive-feature-art{min-height:0;aspect-ratio:1.2}.festive-feature-art:after{background:linear-gradient(0deg,#19141b,transparent 15%)}.festive-cards{grid-template-columns:1fr;gap:14px}.festive-shot span{opacity:1}.festive-card-copy{padding:17px}.festive-nav{white-space:nowrap}.festive-spotlight{margin-top:26px}.festive-feature-copy .row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.festive-disc-row img,.festive-kicker i,.festive-ambient{animation:none!important}.festive-poster img,.festive-shot img{transition:none!important}}
-</style></head><body data-world="intro"><div class="bg" id="bg"><video disablepictureinpicture="" id="bgvid" loop="" muted="" playsinline="" preload="none"><source src="opening-vid.mp4" type="video/mp4"/></video></div><canvas aria-hidden="true" id="embers"></canvas><div aria-hidden="true" class="grain"></div><div id="progress"></div>
-<div aria-hidden="true" id="trans"><div id="curtain"></div><div class="warp-grid"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><div class="trans-mark"><span class="brand-icon">I<span>M</span></span><small>ENTERING THE NEXT WORLD</small></div></div>
-<section class="view on" id="intro">
-<div class="intro-top"><div class="brand"><span class="brand-icon">I<span>M</span></span><span>IMMERSIVE<span class="brand-sub"> MODS / OFFICIAL</span></span></div><span class="eyebrow"><i class="dot"></i> A BEOLF O.G PROJECT</span></div>
+
+/* Experience 04 — cinematic entry and dimensional travel */
+#launch-film{position:fixed;inset:0;z-index:115;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:#070b15;color:#e4efff;visibility:hidden}
+body.booting #launch-film{visibility:visible;animation:launchCurtain 1.55s cubic-bezier(.65,0,.2,1) both}
+.launch-aura{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,#183a6f75,transparent 47%),repeating-linear-gradient(90deg,transparent 0 79px,#93b9ff09 80px 81px);animation:launchAura 1.45s ease-out both}
+.launch-lockup{position:relative;display:grid;justify-items:center;gap:16px;animation:launchLockup 1.45s cubic-bezier(.18,.7,.25,1) both}
+.launch-lockup .brand-icon{width:72px;height:72px;font-size:39px;border-color:#a7ccff9c;box-shadow:0 0 42px #76acff4d,inset 0 0 22px #5f9cff30}
+.launch-lockup strong{font-size:clamp(15px,3vw,24px);letter-spacing:.22em;font-weight:850;text-align:center;padding-left:.22em}
+.launch-lockup small{color:#91acd4;letter-spacing:.2em;font:10px ui-monospace,monospace}
+.launch-line{height:2px;width:132px;background:#8cb7ff2c;overflow:hidden}.launch-line:after{content:"";display:block;height:100%;background:linear-gradient(90deg,#618fff,#e1f2ff);transform-origin:left;animation:launchLine .85s .1s cubic-bezier(.2,.7,.3,1) both}
+.launch-corner{position:absolute;bottom:7%;left:6%;font:10px ui-monospace,monospace;letter-spacing:.16em;color:#829abf}
+@keyframes launchCurtain{0%,56%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0 0 100% 0)}}
+@keyframes launchAura{from{transform:scale(.9);opacity:.15}to{transform:scale(1.12);opacity:1}}
+@keyframes launchLockup{0%{opacity:0;transform:translateY(16px) scale(.91);filter:blur(7px)}34%,62%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0;transform:translateY(-22px) scale(1.04);filter:blur(5px)}}
+@keyframes launchLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.booting #intro .intro-top,body.booting #intro .intro-bottom{animation:entryLift .8s .85s both}
+body.booting #intro .intro-content h1 span:first-child{animation:entryHeadline 1s .82s both}
+body.booting #intro .intro-content h1 .gradient{animation:entryHeadline 1s 1s both,lightpass 7s ease-in-out 2.1s infinite}
+body.booting #intro .intro-content>.eyebrow{animation:entryLift .75s .78s both}
+body.booting #intro .intro-content p{animation:entryLift .85s 1.13s both}
+body.booting #intro .intro-actions{animation:entryLift .85s 1.24s both}
+body.booting #intro .intro-visual{animation:entryPortal 1.7s .42s cubic-bezier(.15,.7,.2,1) both}
+@keyframes entryLift{from{opacity:0;translate:0 20px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes entryHeadline{from{opacity:0;transform:translateY(35px);clip-path:inset(0 -10% 100% 0);filter:blur(5px)}to{opacity:1;transform:none;clip-path:inset(0 -10% -15% 0);filter:blur(0)}}
+@keyframes entryPortal{from{opacity:0;transform:translateY(-50%) scale(.84) rotate(-12deg);filter:blur(9px)}to{opacity:.84;transform:translateY(-50%) scale(1) rotate(0);filter:blur(0)}}
+body.booted #intro .intro-content h1 span:first-child,body.booted #intro .intro-reveal{animation:none}
+body.booted #intro .intro-content h1 .gradient{animation:lightpass 7s ease-in-out infinite}
+/* Transition is a single continuous, non-flashing portal shot. */
+#trans.cinema{--warp-rgb:132,185,255;--origin-x:50%;--origin-y:50%;isolation:isolate;background:transparent;overflow:hidden}
+#trans.cinema[data-tone="gold"]{--warp-rgb:255,191,95}#trans.cinema[data-tone="cyan"]{--warp-rgb:130,225,246}
+#trans.cinema #curtain,#trans.cinema .warp-grid{display:none}
+#trans.cinema .trans-mark{display:none}
+#trans.cinema .jump-shell{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at var(--origin-x) var(--origin-y),rgba(var(--warp-rgb),.18),#0a1225 35%,#050912 76%);clip-path:circle(0px at var(--origin-x) var(--origin-y));opacity:1}
+#trans.cinema.active .jump-shell{animation:jumpCover .58s cubic-bezier(.55,.05,.24,1) both}
+#trans.cinema.active.exit .jump-shell{animation:jumpUncover .74s cubic-bezier(.22,.7,.2,1) both}
+@keyframes jumpCover{0%{clip-path:circle(0px at var(--origin-x) var(--origin-y))}100%{clip-path:circle(155vmax at var(--origin-x) var(--origin-y))}}
+@keyframes jumpUncover{0%{clip-path:circle(155vmax at var(--origin-x) var(--origin-y));opacity:1}100%{clip-path:circle(155vmax at var(--origin-x) var(--origin-y));opacity:0;transform:scale(1.13)}}
+.jump-depth{position:absolute;left:var(--origin-x);top:var(--origin-y);width:0;height:0;pointer-events:none}
+.jump-ring{position:absolute;width:calc(var(--r)*1vmin);aspect-ratio:1;left:0;top:0;border-radius:50%;border:1px solid rgba(var(--warp-rgb),.55);box-shadow:0 0 26px rgba(var(--warp-rgb),.25),inset 0 0 22px rgba(var(--warp-rgb),.10);transform:translate(-50%,-50%) scale(.22);opacity:0}
+#trans.active .jump-ring{animation:jumpRing 1.25s cubic-bezier(.16,.5,.3,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes jumpRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.14)}25%{opacity:.75}70%{opacity:.24}100%{opacity:0;transform:translate(-50%,-50%) scale(2.9)}}
+.jump-ray{position:absolute;left:0;top:0;width:110vmax;height:1px;transform-origin:0 50%;transform:rotate(var(--a));opacity:0;overflow:hidden}
+.jump-ray:after{content:"";position:absolute;left:0;top:0;width:22vmax;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--warp-rgb),.8));transform:translateX(-25vmax)}
+#trans.active .jump-ray{animation:rayVisibility 1.12s ease both;animation-delay:var(--d)}#trans.active .jump-ray:after{animation:rayTravel 1.12s cubic-bezier(.5,.05,.3,1) both;animation-delay:var(--d)}
+@keyframes rayVisibility{0%,100%{opacity:0}35%,68%{opacity:var(--o)}}@keyframes rayTravel{to{transform:translateX(100vmax)}}
+.jump-horizon{position:absolute;left:0;right:0;top:var(--origin-y);height:1px;background:linear-gradient(90deg,transparent,rgba(var(--warp-rgb),.7),transparent);box-shadow:0 0 28px rgba(var(--warp-rgb),.4);opacity:0;transform:scaleX(.1)}
+#trans.active .jump-horizon{animation:jumpHorizon 1.2s ease both}@keyframes jumpHorizon{0%,100%{opacity:0;transform:scaleX(.1)}45%{opacity:.8;transform:scaleX(1)}}
+.jump-title{position:absolute;left:50%;top:50%;width:min(90vw,520px);text-align:center;display:grid;justify-items:center;gap:12px;transform:translate(-50%,-50%);opacity:0}
+.jump-title small{font:10px ui-monospace,monospace;color:rgb(var(--warp-rgb));letter-spacing:.23em}.jump-title strong{font-size:clamp(24px,5vw,53px);line-height:1.1;font-weight:900;letter-spacing:-.04em;color:#f0f6ff;text-shadow:0 0 35px rgba(var(--warp-rgb),.35)}
+.jump-title i{height:1px;width:78px;background:rgb(var(--warp-rgb));transform-origin:left;box-shadow:0 0 10px rgb(var(--warp-rgb))}
+#trans.active .jump-title{animation:jumpTitle 1.28s cubic-bezier(.2,.75,.2,1) both}@keyframes jumpTitle{0%,20%{opacity:0;transform:translate(-50%,-42%) scale(.92);filter:blur(6px)}43%,60%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}100%{opacity:0;transform:translate(-50%,-57%) scale(1.08);filter:blur(4px)}}
+#intro.departing .intro-content{animation:departContent .58s cubic-bezier(.55,0,.3,1) both}#intro.departing .intro-visual{animation:departPortal .58s cubic-bezier(.55,0,.3,1) both}
+@keyframes departContent{to{opacity:.12;transform:translateX(-26px) scale(.97);filter:blur(5px)}}@keyframes departPortal{to{opacity:1;transform:translateY(-50%) scale(1.5) rotate(12deg);filter:blur(2px)}}
+.view.arrival nav{animation:arrivalNav .72s .16s both}.view.arrival .hero-copy{animation:arrivalCopy .95s .08s both}.view.arrival .hub-visual,.view.arrival .dancer-visual{animation:arrivalArt 1.15s .04s both}
+@keyframes arrivalNav{from{opacity:0;translate:0 -15px}to{opacity:1;translate:0 0}}@keyframes arrivalCopy{from{opacity:0;translate:0 30px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}@keyframes arrivalArt{from{opacity:.15;scale:.93;filter:blur(6px)}to{opacity:1;scale:1;filter:blur(0)}}
+@media(max-width:620px){.jump-ray:nth-of-type(3n){display:none}.jump-ring{box-shadow:0 0 12px rgba(var(--warp-rgb),.25)}.launch-corner{font-size:8px}.launch-lockup .brand-icon{width:60px;height:60px;font-size:32px}}
+@media(prefers-reduced-motion:reduce){#launch-film,#trans.cinema{display:none!important}body.booting #intro *{animation:none!important}}
+.fx-off #launch-film{display:none!important}
+
+
+/* Actual website entrance: continuous camera shot, not a loading screen. */
+#intro{--cinema-ease:cubic-bezier(.16,1,.3,1)}
+.shot-edge,.shot-light{pointer-events:none;position:absolute;z-index:8;visibility:hidden}
+.shot-edge{left:0;right:0;height:17%;background:#03050b;transform:scaleY(0)}
+.shot-edge.top{top:0;transform-origin:top}.shot-edge.bottom{bottom:0;transform-origin:bottom}
+.opening-shot .shot-edge{visibility:visible;animation:filmMatte 1.85s cubic-bezier(.65,0,.2,1) both}
+@keyframes filmMatte{0%,24%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.shot-light{inset:0;z-index:1;background:linear-gradient(115deg,transparent 32%,#598eff12 44%,#b0d9ff30 49%,#598eff10 54%,transparent 66%);mix-blend-mode:screen;transform:translateX(-110%)}
+.opening-shot .shot-light{visibility:visible;animation:filmLight 1.4s .32s both}
+@keyframes filmLight{0%{transform:translateX(-110%);opacity:0}30%{opacity:1}100%{transform:translateX(110%);opacity:0}}
+.opening-shot #intro .intro-visual{animation:worldFocus 2.15s var(--cinema-ease) both}
+@keyframes worldFocus{0%{opacity:0;transform:translateY(-50%) scale(1.55) rotate(-24deg);filter:blur(13px)}20%{opacity:.68;filter:blur(3px)}100%{opacity:var(--portal-opacity,.84);transform:translateY(-50%) scale(1) rotate(0);filter:blur(0)}}
+.opening-shot #intro .portal{animation:portalIgnite 1.5s .05s var(--cinema-ease) both}
+@keyframes portalIgnite{0%{clip-path:inset(49.8% 0 49.8% 0);filter:brightness(.4)}36%{clip-path:inset(0);filter:brightness(1.65)}100%{clip-path:inset(0);filter:brightness(1)}}
+.opening-shot #intro .intro-content h1 span:first-child{animation:titleCut 1.15s .42s var(--cinema-ease) both}
+.opening-shot #intro .intro-content h1 .gradient{animation:titleCut 1.2s .65s var(--cinema-ease) both,lightpass 7s ease-in-out 1.85s infinite}
+@keyframes titleCut{0%{opacity:0;clip-path:inset(0 -5% 100% 0);transform:translateY(65px) scaleY(1.1);filter:blur(8px)}25%{opacity:1}100%{opacity:1;clip-path:inset(0 -5% -18% 0);transform:none;filter:blur(0)}}
+.opening-shot #intro .intro-content>.eyebrow{animation:filmLift .9s .36s var(--cinema-ease) both}
+.opening-shot #intro .intro-content p{animation:filmLift .9s .92s var(--cinema-ease) both}
+.opening-shot #intro .intro-actions{animation:filmLift .9s 1.12s var(--cinema-ease) both}
+.opening-shot #intro .intro-top{animation:filmLift .8s .82s var(--cinema-ease) both}
+.opening-shot #intro .intro-bottom{animation:filmLift .8s 1.22s var(--cinema-ease) both}
+@keyframes filmLift{from{opacity:0;translate:0 24px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+/* Portal travel: the actual page flies into the portal, then the next scene emerges. */
+#intro.departing .intro-content{animation:filmDepart .7s cubic-bezier(.6,.05,.9,.4) both!important}
+#intro.departing .intro-visual{animation:filmDive .7s cubic-bezier(.5,.03,.85,.35) both!important;mask-image:none}
+@keyframes filmDepart{to{opacity:0;transform:translateX(40px) scale(1.13);filter:blur(12px)}}
+@keyframes filmDive{0%{opacity:.84;transform:translateY(-50%) scale(1);filter:brightness(1)}100%{opacity:1;transform:translateY(-50%) scale(3.5) rotate(14deg);filter:brightness(1.5) blur(2px)}}
+#trans.cinema .jump-title{display:none}
+#trans.cinema .jump-shell{background:radial-gradient(circle at var(--origin-x) var(--origin-y),#081020 0%,rgba(var(--warp-rgb),.45) 13%,#101f43 30%,#040711 72%)}
+#trans.cinema.active .jump-shell{animation:jumpCover .72s cubic-bezier(.57,.05,.25,1) both}
+#trans.cinema.active.exit .jump-shell{animation:filmExit .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes filmExit{0%{clip-path:circle(155vmax at var(--origin-x) var(--origin-y));opacity:1;transform:scale(1)}100%{clip-path:circle(155vmax at var(--origin-x) var(--origin-y));opacity:0;transform:scale(1.55)}}
+#trans.active .jump-ring{animation-duration:1.48s;border-width:2px}
+#trans.active .jump-ray:after{width:35vmax;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--warp-rgb),.95));box-shadow:0 0 8px rgba(var(--warp-rgb),.5);animation-duration:1.36s}
+#trans.active .jump-ray{height:3px;animation-duration:1.36s}
+.view.arrival .hero-copy{animation:arrivalCopy 1.05s .03s both}.view.arrival .hub-visual,.view.arrival .dancer-visual{animation:arrivalArt 1.2s both}
+@media(max-width:800px){#intro{--portal-opacity:.57}.shot-edge{height:10%}}
+@media(prefers-reduced-motion:reduce){.shot-edge,.shot-light{display:none!important}}
+.fx-off .shot-edge,.fx-off .shot-light{display:none!important}
+
+
+/* BLACK HOLE / continuous single-shot motion. Only the opening visual is changed. */
+#void-black{position:absolute;inset:0;background:#000;z-index:-2;pointer-events:none;display:none}
+#void-exhaust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
+body.portal-preflight #void-black,body.portal-flight #void-black,body.portal-flight #void-exhaust{display:block}
+body.portal-preflight #intro .intro-visual,body.portal-preflight #intro .intro-content,body.portal-preflight #intro .intro-top,body.portal-preflight #intro .intro-bottom,body.portal-preflight #motionToggle{visibility:hidden}
+/* Live vortex is a temporary, real-time effects layer; original portal is retained underneath. */
+.live-vortex{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:0;will-change:opacity;}
+body.portal-flight #intro .portal{opacity:0;will-change:opacity,transform,filter;}
+body.portal-flight #intro .intro-visual{filter:none;}
+body.portal-preflight #intro .portal{opacity:0;}
+body.portal-flight #intro .intro-visual{z-index:-1;visibility:visible;transform-origin:center;animation:none!important;will-change:transform,opacity;mask-image:linear-gradient(90deg,rgba(0,0,0,var(--flight-mask,1)),#000 22%)}
+body.portal-flight #intro .portal{translate:0 0;transition:none;}
+body.portal-flight #intro .portal-coord,body.portal-flight #intro .intro-orbit-label,body.portal-flight #intro .cross,body.portal-flight #intro .voxel-orbit{animation:gravityDetail .9s 4.22s both}
+@keyframes gravityDetail{from{opacity:0}to{opacity:1}}
+body.portal-flight #intro .intro-top{animation:gravityReveal .9s 3.62s both}
+body.portal-flight #intro .intro-bottom{animation:gravityReveal .8s 4.65s both}
+body.portal-flight #intro .intro-content>.eyebrow{animation:gravityReveal .85s 3.72s both}
+body.portal-flight #intro .intro-content h1 span:first-child{animation:gravityType 1.05s 3.83s both}
+body.portal-flight #intro .intro-content h1 .gradient{animation:gravityType 1.05s 3.98s both,lightpass 7s ease-in-out 5.03s infinite}
+body.portal-flight #intro .intro-content p{animation:gravityReveal .9s 4.24s both}
+body.portal-flight #intro .intro-actions{animation:gravityReveal .8s 4.65s both}
+body.portal-flight #motionToggle{animation:gravityReveal .7s 4.68s both}
+body.portal-flight #intro #enter{pointer-events:none}
+@keyframes gravityReveal{from{opacity:0;transform:translateY(15px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes gravityType{from{opacity:0;transform:translateY(25px);clip-path:inset(0 -8% 100% 0);filter:blur(4px)}to{opacity:1;transform:translateY(0);clip-path:inset(0 -10% -15% 0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#void-black,#void-exhaust{display:none!important}#intro .plasma-layer{animation:none!important}}
+.fx-off #void-black,.fx-off #void-exhaust{display:none!important}.fx-off #intro .live-vortex{display:none!important}
+</style></head><body data-world="intro"><script>(()=>{let allowed=!matchMedia('(prefers-reduced-motion: reduce)').matches;try{allowed=allowed&&localStorage.getItem('immersive_fx')!=='off'}catch(e){}if(allowed){document.body.classList.add('portal-preflight');setTimeout(()=>document.body.classList.remove('portal-preflight','portal-flight'),7200)}})();</script><div class="bg" id="bg"><video disablepictureinpicture="" id="bgvid" loop="" muted="" playsinline="" preload="none"><source src="opening-vid.mp4" type="video/mp4"/></video></div><canvas aria-hidden="true" id="embers"></canvas><div aria-hidden="true" class="grain"></div><div id="progress"></div>
+<div aria-hidden="true" id="trans" class="cinema"><div class="jump-shell"><div class="jump-depth"><i class="jump-ring" style="--r:20;--i:0"></i><i class="jump-ring" style="--r:32;--i:1"></i><i class="jump-ring" style="--r:45;--i:2"></i><i class="jump-ring" style="--r:61;--i:3"></i><i class="jump-ring" style="--r:80;--i:4"></i><i class="jump-ring" style="--r:108;--i:5"></i><i class="jump-ray" style="--a:0deg;--d:0ms;--o:0.25"></i><i class="jump-ray" style="--a:17deg;--d:13ms;--o:0.37"></i><i class="jump-ray" style="--a:25deg;--d:26ms;--o:0.49"></i><i class="jump-ray" style="--a:33deg;--d:39ms;--o:0.61"></i><i class="jump-ray" style="--a:41deg;--d:52ms;--o:0.73"></i><i class="jump-ray" style="--a:58deg;--d:65ms;--o:0.25"></i><i class="jump-ray" style="--a:66deg;--d:78ms;--o:0.37"></i><i class="jump-ray" style="--a:74deg;--d:91ms;--o:0.49"></i><i class="jump-ray" style="--a:82deg;--d:104ms;--o:0.61"></i><i class="jump-ray" style="--a:90deg;--d:117ms;--o:0.73"></i><i class="jump-ray" style="--a:107deg;--d:130ms;--o:0.25"></i><i class="jump-ray" style="--a:115deg;--d:143ms;--o:0.37"></i><i class="jump-ray" style="--a:123deg;--d:6ms;--o:0.49"></i><i class="jump-ray" style="--a:131deg;--d:19ms;--o:0.61"></i><i class="jump-ray" style="--a:148deg;--d:32ms;--o:0.73"></i><i class="jump-ray" style="--a:156deg;--d:45ms;--o:0.25"></i><i class="jump-ray" style="--a:164deg;--d:58ms;--o:0.37"></i><i class="jump-ray" style="--a:172deg;--d:71ms;--o:0.49"></i><i class="jump-ray" style="--a:180deg;--d:84ms;--o:0.61"></i><i class="jump-ray" style="--a:197deg;--d:97ms;--o:0.73"></i><i class="jump-ray" style="--a:205deg;--d:110ms;--o:0.25"></i><i class="jump-ray" style="--a:213deg;--d:123ms;--o:0.37"></i><i class="jump-ray" style="--a:221deg;--d:136ms;--o:0.49"></i><i class="jump-ray" style="--a:238deg;--d:149ms;--o:0.61"></i><i class="jump-ray" style="--a:246deg;--d:12ms;--o:0.73"></i><i class="jump-ray" style="--a:254deg;--d:25ms;--o:0.25"></i><i class="jump-ray" style="--a:262deg;--d:38ms;--o:0.37"></i><i class="jump-ray" style="--a:270deg;--d:51ms;--o:0.49"></i><i class="jump-ray" style="--a:287deg;--d:64ms;--o:0.61"></i><i class="jump-ray" style="--a:295deg;--d:77ms;--o:0.73"></i><i class="jump-ray" style="--a:303deg;--d:90ms;--o:0.25"></i><i class="jump-ray" style="--a:311deg;--d:103ms;--o:0.37"></i><i class="jump-ray" style="--a:328deg;--d:116ms;--o:0.49"></i><i class="jump-ray" style="--a:336deg;--d:129ms;--o:0.61"></i><i class="jump-ray" style="--a:344deg;--d:142ms;--o:0.73"></i><i class="jump-ray" style="--a:352deg;--d:5ms;--o:0.25"></i></div><div class="jump-horizon"></div><div class="jump-title"><small id="jumpLabel">DIMENSION / 01</small><strong id="jumpName">Immersive Mods</strong><i></i></div></div></div>
+<section class="view on" id="intro"><div id="void-black" aria-hidden="true"></div><canvas id="void-exhaust" aria-hidden="true"></canvas>
+<div class="shot-light" aria-hidden="true"></div><div class="shot-edge top" aria-hidden="true"></div><div class="shot-edge bottom" aria-hidden="true"></div><div class="intro-top"><div class="brand"><span class="brand-icon">I<span>M</span></span><span>IMMERSIVE<span class="brand-sub"> MODS / OFFICIAL</span></span></div><span class="eyebrow"><i class="dot"></i> A BEOLF O.G PROJECT</span></div>
 <div aria-hidden="true" class="intro-visual"><div class="portal"><i></i><i></i><i></i><div class="portal-core"></div><div class="orbit-dot"></div><div class="portal-runes"></div><div class="portal-flare"></div></div><div aria-hidden="true" class="voxel-orbit"></div><div class="portal-coord">DIMENSION / 01<b>IMMERSIVE</b>PORTAL ACTIVE</div><div class="intro-orbit-label">WORLD ENTRY SYSTEM</div><div class="cross c1">+</div><div class="cross c2">+</div></div>
 <div class="intro-content"><div class="eyebrow intro-reveal"><span class="line"></span> MINECRAFT. REIMAGINED.</div><h1><span>BEYOND</span><span class="gradient">THE BLOCKS.</span></h1><p class="intro-reveal">Welcome to Immersive Mods. Step into a collection of worlds built by Beolf O.G. Every new mod drops here first.</p><div class="intro-actions intro-reveal"><button class="btn primary" id="enter">Enter the experience <span>↗</span></button><span class="sound-hint"><span class="eq" id="eq"></span> SOUND ON FOR THE EXPERIENCE</span></div></div>
 <div class="intro-bottom"><span>INDEPENDENT MINECRAFT MODS</span><span class="intro-index">01 <i></i> THE EXPERIENCE</span></div>
 </section>
+<script>
+(()=>{
+// Live procedural plasma: the pixels evolve every frame; no image assets or rotating sprites.
+// Kinetic accretion scene. Nothing here is an image: every filament has a 3D orbit,
+// finite lifetime, differential angular velocity, and a curved exposure trail.
+function makeVortex(holder){
+ const canvas=document.createElement('canvas');canvas.className='live-vortex';canvas.setAttribute('aria-hidden','true');holder.append(canvas);
+ const g=canvas.getContext('2d',{alpha:true});if(!g){canvas.remove();return null;}
+ const N=innerWidth<650?640:900;canvas.width=canvas.height=N;const bloom=document.createElement('canvas');bloom.width=bloom.height=N;const bg=bloom.getContext('2d');
+ const TAU=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,x)=>a+(b-a)*x;
+ let seed=981724;function rand(a,b){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return a+(b-a)*seed/4294967296;}
+ const count=innerWidth<650?340:620;
+ const gas=Array.from({length:count},(_,i)=>({a:rand(0,TAU),birth:rand(0,3.8),life:rand(.82,2.2),outer:rand(.34,.68),end:rand(.175,.204),speed:rand(.75,1.65),h:rand(-.055,.055),wave:rand(0,TAU),tail:rand(.035,.13),width:rand(.35,1.6),bright:rand(.15,1),temp:i%9===0?2:i%4===0?1:0}));
+ const ribbons=Array.from({length:62},(_,i)=>({a:rand(0,TAU),r:rand(.185,.39),length:rand(.6,2.8),speed:rand(.65,1.5),wave:rand(0,TAU),width:rand(2,8),strength:rand(.14,.72),h:rand(-.035,.035),temp:i%6===0?2:i%3===0?1:0}));
+ const tendrils=Array.from({length:13},()=>({a:rand(0,TAU),birth:rand(.1,2.8),life:rand(.65,1.15),r:rand(.29,.47),twist:rand(.8,2.1),strength:rand(.35,.85)}));
+ const rgb=['71,153,255','166,218,255','188,139,255'];
+ const R=.175; let tilt,roll,cs,sn,ct,st;
+ function camera(t,phase,m){tilt=lerp(.98+.19*Math.sin(t*1.35),.02,ease(m));roll=-.30+.19*Math.sin(t*.9)+phase*.48;cs=Math.cos(roll);sn=Math.sin(roll);ct=Math.cos(tilt);st=Math.sin(tilt);}
+ function project(r,a,h){const x=r*Math.cos(a),z=r*Math.sin(a),y=z*ct+h*st,depth=z*st-h*ct,p=1/(1-depth*.48);return [N*(.5+(x*cs-y*sn)*p),N*(.5+(x*sn+y*cs)*p),depth];}
+ function point(p,t,u,phase){u=clamp(u);const r=lerp(p.outer,p.end,Math.pow(u,1.28))+.009*Math.sin(p.wave+u*12+t*4)*(1-u);const a=p.a+phase*.16+p.speed*(.75*u+4.5*u*u)+t*.44;return project(r,a,p.h*(1-u)+.012*Math.sin(a*3+p.wave+t*2.5)*(1-u));}
+ function line(points,col,w,alpha){if(points.length<2||alpha<.005)return;g.strokeStyle=`rgba(${col},${Math.min(1,alpha)})`;g.lineWidth=w;g.beginPath();g.moveTo(points[0][0],points[0][1]);for(let j=1;j<points.length;j++)g.lineTo(points[j][0],points[j][1]);g.stroke();}
+ function radial(x,y,r,stops){const gr=g.createRadialGradient(x,y,0,x,y,r);for(const [p,c] of stops)gr.addColorStop(p,c);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);}
+ function draw(t,phase,shutter,heat,morph){
+  g.clearRect(0,0,N,N);g.lineCap='round';g.lineJoin='round';camera(t,phase,morph);const cx=N/2,cy=N/2;
+  const ignition=ease(t/.65),build=ease((t-.5)/1.8),impact=t-2.77,burst=impact>0?Math.exp(-impact*5)*ease(impact/.07):0;
+  // Broad directional scattered light. Unlike a flat radial sprite, the illumination follows the tilted disk.
+  g.globalCompositeOperation='lighter';g.save();g.translate(cx,cy);g.rotate(roll);g.scale(1,Math.max(.45,ct));
+  radial(0,0,N*.49,[[0,'rgba(11,24,70,0)'],[.35,`rgba(31,67,169,${.12*heat})`],[.54,`rgba(33,87,196,${.13*heat})`],[.8,'rgba(20,45,110,.025)'],[1,'rgba(0,0,0,0)']]);g.restore();
+  // Depth-split gas. Back half is drawn first and gets occluded by the event horizon.
+  const back=[],front=[];function enqueue(pts,color,w,a){const arr=pts[pts.length-1][2]>0?front:back;arr.push([pts,color,w,a]);}
+  for(const p of gas){const age=t-p.birth;if(age<0)continue;let u=(age%p.life)/p.life;const env=ease(u/.12)*(1-ease((u-.89)/.11));if(env<.005)continue;const lag=Math.min(u,(p.tail+shutter*.075)/p.life),pts=[];for(let j=0;j<5;j++){const q=u-lag*(1-j/4);pts.push(point(p,t-lag*p.life*(1-j/4),q,phase-shutter*(1-j/4)));}
+   const depth=pts[4][2],hot=clamp((u-.42)/.58),a=env*p.bright*(.38+hot*.57)*heat*(depth>0?1:.54)*ignition;
+   enqueue(pts,rgb[p.temp],p.width*(.65+hot*.6)*(N/900),a);if(p.bright>.89)enqueue(pts,'220,241,255',.55*N/900,a*.8);
+  }
+  // Long flowing magnetic ribbons bend, shear and brighten independently; their geometry evolves in time.
+  for(const p of ribbons){const pts=[],steps=24,base=p.a+t*p.speed+phase*.36,breath=.53+.47*Math.sin(t*2.4+p.wave);for(let j=0;j<=steps;j++){const u=j/steps,a=base+u*p.length,r=p.r-.045*u+.022*Math.sin(a*3+t*2.4+p.wave)+.012*Math.sin(a*8-t*4);pts.push(project(Math.max(R+.012,r),a,p.h+.024*Math.sin(a*2+t*1.8+p.wave)));}
+   // split at actual depth transitions, never allow rear plasma to cover the horizon
+   let run=[pts[0]];for(let j=1;j<pts.length;j++){run.push(pts[j]);if((pts[j][2]>0)!==(pts[j-1][2]>0)||j===pts.length-1){const a=p.strength*(.3+.7*breath)*heat*ignition*(.7+.3*build);enqueue(run,rgb[p.temp],p.width*4.2,a*.105);enqueue(run,rgb[p.temp],p.width*1.2,a*.37);enqueue(run,rgb[p.temp],.85,a*.82);run=[pts[j]];}}
+  }
+  // Transient streams tear off and curl towards the event horizon, with a moving hot tip.
+  for(const p of tendrils){const u=(t-p.birth)/p.life;if(u<0||u>1)continue;const a=p.a+phase*.23+u*.9,pts=[];for(let j=0;j<=30;j++){const v=j/30,r=lerp(p.r*(1-u*.4),R+.012,v),ang=a+p.twist*v*v+Math.sin(v*15-t*8)*.045*(1-v);pts.push(project(r,ang,.04*Math.sin(v*Math.PI)*Math.sin(t*3+p.a)));}const f=ease(u/.15)*(1-ease((u-.65)/.35))*p.strength*heat;enqueue(pts,'93,167,255',10,f*.07);enqueue(pts,'117,190,255',2.6,f*.48);enqueue(pts,'213,238,255',.65,f*.85);}
+  for(const a of back)line(...a);
+  // Dark horizon with a narrow, uneven photon rim. The core actually masks the rear disk.
+  g.globalCompositeOperation='source-over';g.fillStyle='#000';g.beginPath();g.arc(cx,cy,N*R,0,TAU);g.fill();
+  g.globalCompositeOperation='lighter';
+  // Lensed light arcs: sectors travel at different speeds and continually change length/brightness.
+  for(let k=0;k<15;k++){let a=t*(.6+k*.09)+k*2.399+phase*.33,span=.24+.36*(.5+.5*Math.sin(t*3+k*1.8)),pts=[];for(let j=0;j<=16;j++){const q=a+span*j/16,r=N*(R+.004+.003*Math.sin(q*7+t*4)+.002*Math.sin(q*19-t*6));pts.push([cx+Math.cos(q)*r,cy+Math.sin(q)*r]);}const f=(.35+.65*Math.pow(.5+.5*Math.sin(t*2.7+k),2))*heat*ignition;line(pts,'53,118,255',22,f*.075);line(pts,'103,180,255',5.5,f*.40);line(pts,'211,238,255',1.5,f*.95);}
+  // Foreground accretion crosses the horizon, producing real depth and visible parallax.
+  for(const a of front)line(...a);
+  if(burst>.001){radial(cx,cy,N*.49,[[0,'rgba(0,0,0,0)'],[.28,'rgba(0,0,0,0)'],[.42,`rgba(123,191,255,${burst*.20})`],[.6,`rgba(63,121,255,${burst*.045})`],[1,'rgba(0,0,0,0)']]);}
+  // Multi-scale optical bloom is calculated from the actual moving geometry, every frame.
+  bg.clearRect(0,0,N,N);bg.drawImage(canvas,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.72;g.filter='blur(7px)';g.drawImage(bloom,0,0);g.globalAlpha=.36;g.filter='blur(19px)';g.drawImage(bloom,0,0);g.filter='none';g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ }
+ return {canvas,draw,dispose(){canvas.remove()}};
+}
+ const body=document.body,intro=document.getElementById('intro'),visual=intro.querySelector('.intro-visual'),portal=visual.querySelector('.portal'),cv=document.getElementById('void-exhaust'),black=document.getElementById('void-black'),enter=document.getElementById('enter');
+ if(!body.classList.contains('portal-preflight'))return;
+ const ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const duration=5.6,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,sm=x=>{x=clamp(x);return x*x*(3-2*x)},s5=x=>{x=clamp(x);return x*x*x*(10+x*(-15+6*x))},TAU=Math.PI*2;
+ let seed=46231;const rand=(a,b)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return a+(b-a)*(seed/4294967296)};
+ let W,H,D,R,finalX,finalY,finalOpacity,scale0,finished=false,raf,watchdog,vortex;
+ function measure(){visual.style.removeProperty('transform');visual.style.removeProperty('opacity');const r=visual.getBoundingClientRect(),ir=intro.getBoundingClientRect();W=intro.clientWidth;H=intro.clientHeight;finalX=r.left-ir.left+r.width/2;finalY=r.top-ir.top+r.height/2;R=visual.offsetWidth;finalOpacity=Number(getComputedStyle(visual).opacity);scale0=Math.min(W*.96,H*1.06,910)/R;D=Math.min(devicePixelRatio||1,1.35,Math.sqrt(2200000/(W*H)));cv.width=Math.round(W*D);cv.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0)}
+ function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);clearTimeout(watchdog);body.classList.remove('portal-preflight','portal-flight');body.classList.add('booted');enter.disabled=false;['transform','opacity','--flight-mask','--heat'].forEach(k=>visual.style.removeProperty(k));['transform','opacity','filter'].forEach(k=>portal.style.removeProperty(k));visual.style.removeProperty('filter');vortex?.dispose();black.style.removeProperty('opacity');cv.width=1;cv.height=1;removeEventListener('resize',measure);removeEventListener('keydown',skip)}
+ function skip(e){if(e.key==='Escape')finish()}
+ if(!ctx){finish();return}measure();vortex=makeVortex(visual);if(!vortex){finish();return}enter.disabled=true;body.classList.replace('portal-preflight','portal-flight');addEventListener('resize',measure);addEventListener('keydown',skip);
+ const compact=W<650;
+ // A few larger blocks, with much more fine dust and air streaming around them.
+ const cubes=Array.from({length:compact?18:31},(_,i)=>({a:rand(0,TAU),born:rand(.2,1.52),life:rand(1.05,1.65),dist:rand(.77,1.32),size:rand(13,43),spin:rand(-2.6,2.6),tilt:rand(0,TAU),type:i%4,turn:rand(.85,1.75),flatten:rand(.78,1.06)}));
+ const streams=Array.from({length:compact?34:62},()=>({a:rand(0,TAU),born:rand(.05,1.84),life:rand(.8,1.55),dist:rand(.64,1.26),width:rand(.6,2.4),turn:rand(.9,2.3),flatten:rand(.77,1.03),strength:rand(.25,.95)}));
+ const dust=Array.from({length:compact?110:230},()=>({a:rand(0,TAU),born:rand(.12,2.12),life:rand(.55,1.2),dist:rand(.4,1.15),turn:rand(1.2,2.7),flatten:rand(.8,1.08),size:rand(.5,1.8),strength:rand(.18,.95)}));
+ const sparks=Array.from({length:compact?32:68},()=>({a:rand(0,TAU),v:rand(.45,1.25),size:rand(.65,2.15),life:rand(.45,.9),offset:rand(-.07,.13)}));
+ // Zero velocity and acceleration at the start/end of the camera move; a subtle single pressure recoil.
+ function state(t){const grow=s5((t-.09)/1.32),charge=sm((t-.7)/2.02),hit=t-2.77,move=s5((t-2.95)/1.94);const kick=hit>0?Math.sin(hit*17)*Math.exp(-hit*8)*sm(hit/.04):0;let sc=scale0*(.035+.965*grow)*(1+.115*charge+.052*kick);sc=mix(sc,1,move);const x=mix(W*.5,finalX,move)+kick*W*.004*(1-move),y=mix(H*.5,finalY,move)-Math.sin(Math.PI*move)*H*.045;const rot=72*s5((t-.16)/2.71)+648*move;return {x,y,sc,rot,move,grow,charge,kick,rad:R*sc*.187};}
+ // Objects accelerate towards the *rim*, not through the event horizon. Spiral turn increases near the hole.
+ function path(p,u,st){u=clamp(u);const reach=Math.hypot(W,H)*.61*p.dist,rr=st.rad*.99+(reach-st.rad*.99)*(1-Math.pow(u,2.35));const a=p.a+p.turn*(.1*u+.9*u*u*u);return [st.x+Math.cos(a)*rr,st.y+Math.sin(a)*rr*p.flatten,rr];}
+ function polygon(pts,fill,stroke){ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.6;ctx.stroke()}}
+ function cube(x,y,z,t,p,alpha){
+  // Real projected rotating cube faces, depth sorted, with a pixel-grid material.
+  const A=p.tilt+t*p.spin,B=t*(p.spin*.61+.5),c=Math.cos(A),s=Math.sin(A),d=Math.cos(B),e=Math.sin(B),verts=[];
+  for(const v of [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]){let X=v[0]*c-v[2]*s,Z=v[0]*s+v[2]*c,Y=v[1]*d-Z*e;Z=v[1]*e+Z*d;let pr=4/(4-Z);verts.push([x+X*z*.48*pr,y+Y*z*.48*pr,Z]);}
+  let faces=[[0,1,2,3],[4,7,6,5],[0,4,5,1],[3,2,6,7],[1,5,6,2],[0,3,7,4]].map((f,i)=>({f,i,z:f.reduce((a,n)=>a+verts[n][2],0)})).sort((a,b)=>a.z-b.z);
+  const colors=[['#5e83a6','#34465d','#8498b5'],['#6a8656','#594a38','#b1b36a'],['#344674','#18253e','#667fa8'],['#6a747e','#35404c','#9ba8b0']][p.type];ctx.globalAlpha=alpha;
+  for(const {f,i} of faces){const pts=f.map(n=>verts[n]);polygon(pts,colors[i%3],null);for(let j=1;j<4;j++){let q=j/4;ctx.strokeStyle='#0b16281f';ctx.lineWidth=.75;ctx.beginPath();ctx.moveTo(mix(pts[0][0],pts[1][0],q),mix(pts[0][1],pts[1][1],q));ctx.lineTo(mix(pts[3][0],pts[2][0],q),mix(pts[3][1],pts[2][1],q));ctx.moveTo(mix(pts[0][0],pts[3][0],q),mix(pts[0][1],pts[3][1],q));ctx.lineTo(mix(pts[1][0],pts[2][0],q),mix(pts[1][1],pts[2][1],q));ctx.stroke()}}
+  ctx.globalAlpha=1;
+ }
+
+ function halo(x,y,r,alpha){if(r<1||alpha<.002)return;const g=ctx.createRadialGradient(x,y,r*.04,x,y,r);g.addColorStop(0,`rgba(92,166,255,${alpha*.14})`);g.addColorStop(.23,`rgba(67,133,255,${alpha*.10})`);g.addColorStop(.62,`rgba(29,65,160,${alpha*.04})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+ function trace(p,st,u,tail,alpha,width){const h=path(p,u,st),a=path(p,tail,st);if(Math.hypot(h[0]-a[0],h[1]-a[1])<.1)return;const grad=ctx.createLinearGradient(a[0],a[1],h[0],h[1]);grad.addColorStop(0,'rgba(65,122,230,0)');grad.addColorStop(.42,`rgba(66,138,247,${alpha*.11})`);grad.addColorStop(.86,`rgba(135,195,255,${alpha*.42})`);grad.addColorStop(1,`rgba(201,230,255,${alpha*.53})`);ctx.strokeStyle=grad;ctx.lineWidth=width;ctx.beginPath();for(let i=0;i<=9;i++){const q=path(p,mix(tail,u,i/9),st);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.stroke();ctx.lineWidth=width*5;ctx.globalAlpha=.14;ctx.stroke();ctx.globalAlpha=1;}
+ const start=performance.now();
+ function frame(now){const t=(now-start)/1000;if(t>=duration||reduce.matches||body.classList.contains('fx-off')||!body.classList.contains('portal-flight')){finish();return}
+  const st=state(t),{x,y,rad,move,grow,charge,kick}=st,decay=1-sm((t-3.04)/1.55),ignite=sm((t-.06)/.53),heat=mix(.65+charge*.57+Math.max(0,kick)*.37,1,move);
+   const morph=s5((t-3.37)/1.20),prev=state(Math.max(0,t-.045)),spinVel=Math.abs(st.rot-prev.rot),moveVel=Math.hypot(x-prev.x,y-prev.y),shutter=Math.min(.8,spinVel*Math.PI/180),blur=Math.min(9,spinVel*.13+moveVel*.075)*(1-sm((t-4.38)/.55));
+  visual.style.transform=`translate(${x-finalX}px,calc(-50% + ${y-finalY}px)) scale(${st.sc})`;
+   visual.style.filter=blur>.03?`blur(${(blur*.65).toFixed(2)}px)`:'none';
+   portal.style.transform=`rotate(${st.rot-14}deg)`;portal.style.opacity=morph;portal.style.filter=blur>.05?`blur(${(blur*.6).toFixed(2)}px)`:'none';
+   vortex.canvas.style.opacity=1-morph;if(morph<.999)vortex.draw(t,st.rot*Math.PI/180,shutter,heat,sm((t-2.98)/1.12));
+   visual.style.opacity=mix(ignite,finalOpacity,move);visual.style.setProperty('--flight-mask',1-move);black.style.opacity=1-sm((t-3.25)/1.55);
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';
+  // Soft, volumetric air flow: curves of varying thickness and brightness, not a screen of neon wires.
+  for(const p of streams){const u=(t-p.born)/p.life;if(u<=0||u>=1||decay<.002)continue;const f=sm(u/.15)*(1-sm((u-.79)/.21))*decay*p.strength;trace(p,st,u,Math.max(0,u-.10-.16*u),f,p.width*(.6+u*.35));}
+  for(const p of dust){const u=(t-p.born)/p.life;if(u<=0||u>=1)continue;const [px,py]=path(p,u,st);const f=sm(u/.14)*(1-sm((u-.83)/.17))*decay*p.strength;const prev=path(p,Math.max(0,u-.018-u*.03),st);ctx.strokeStyle=`rgba(156,204,255,${f*.75})`;ctx.lineWidth=p.size*(1-u*.45);ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(px,py);ctx.stroke();}
+  for(const p of cubes){const u=(t-p.born)/p.life;if(u<=0||u>=1)continue;const [px,py]=path(p,u,st),sz=p.size*(1.07-.82*u)*Math.min(1,W/650+.35);const alpha=sm(u/.14)*(1-sm((u-.84)/.16))*decay;trace(p,st,u,Math.max(0,u-.05-.04*u),alpha*.58,Math.max(.7,sz*.065));ctx.globalCompositeOperation='source-over';cube(px,py,sz,t,p,alpha);ctx.globalCompositeOperation='lighter';}
+  // Impact is a single diffuse pressure front with a luminous leading edge, not several mechanical circles.
+  const hit=t-2.77;if(hit>=0&&hit<1.12){const p=clamp(hit/1.12),f=sm(hit/.06)*(1-p)**2;const rr=rad*(1.13+3.1*(1-(1-p)**2));const bw=rad*(.055+.20*p);const g=ctx.createRadialGradient(x,y,Math.max(0,rr-bw),x,y,rr+bw);g.addColorStop(0,'rgba(81,151,255,0)');g.addColorStop(.46,`rgba(95,167,255,${f*.055})`);g.addColorStop(.62,`rgba(167,219,255,${f*.18})`);g.addColorStop(.72,`rgba(71,139,255,${f*.065})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-rr-bw,y-rr-bw,(rr+bw)*2,(rr+bw)*2);halo(x,y,rad*4,Math.exp(-hit*6)*sm(hit/.05)*1.1);
+   for(const s of sparks){const q=hit-s.offset;if(q<=0||q>=s.life)continue;const k=q/s.life,a=s.a+.27*k,r=rad*(1.04+s.v*2.6*(1-(1-k)**2)),r0=rad*(1.04+s.v*2.6*(1-(1-Math.max(0,k-.075))**2));ctx.strokeStyle=`rgba(191,227,255,${sm(k/.08)*(1-k)**1.6*.8})`;ctx.lineWidth=s.size*(1-k*.7);ctx.beginPath();ctx.moveTo(x+Math.cos(a-.025)*r0,y+Math.sin(a-.025)*r0);ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);ctx.stroke();}}
+  // Residual gas follows the trajectory, dispersing naturally as the portal brakes.
+  if(move>0&&move<1){const f=Math.sin(Math.PI*move)**2;for(let i=1;i<=7;i++){const p=state(Math.max(2.95,t-i*.035));halo(p.x,p.y,p.rad*(1.1+i*.18),f*(1-i/8)*.28);}}
+  ctx.globalCompositeOperation='source-over';raf=requestAnimationFrame(frame);
+ }
+ raf=requestAnimationFrame(frame);watchdog=setTimeout(finish,6500);
+})();
+</script>
+
 <section class="view" id="hub">
 <nav><a class="brand" data-intro="" href="#"><span class="brand-icon">I<span>M</span></span><span>IMMERSIVE<span class="brand-sub"> MODS</span></span></a><div class="nav-links"><a class="act" href="#mods">Explore</a><a data-discord="" rel="noopener" target="_blank">Discord ↗</a><a data-yt="" rel="noopener" target="_blank">YouTube ↗</a></div></nav>
 <main class="wrap">
@@ -103,6 +345,7 @@ const CONFIG={
   YOUTUBE_URL:"https://youtube.com/@beolfog",
   COUNTER_NAMESPACE:"immersive-dancers-beolfog",  // keep this the same forever so the count never resets
   BASE_COUNT:0,
+  MUSIC_URL:"./background-music.mp3", // Exact filename/path in your GitHub repository
   INTRO_BG:""                                     // image URL for the intro background
 };
 /* ================================== */
@@ -119,16 +362,45 @@ $$("[data-discord]").forEach(a=>a.href=CONFIG.DISCORD_URL);$$("[data-yt]").forEa
 
 /* background layer */
 
-/* background music: starts the moment the visitor clicks Enter, then loops for the rest of the visit.
-   The toggle button only appears on the main site (never on the intro screen). */
-const bgm=$("#bgm"),mus=$("#mus"),lab=mus.querySelector("span");bgm.volume=.5;bgm.muted=false;bgm.loop=true;
-let want=true;
-const ui=()=>{const on=!bgm.paused&&!bgm.muted;mus.classList.toggle("on",on);mus.setAttribute("aria-pressed",on)};
-function startMusic(){if(want)bgm.play().then(ui).catch(()=>{})}
-bgm.addEventListener("play",ui);bgm.addEventListener("pause",ui);
-bgm.addEventListener("ended",()=>{bgm.currentTime=0;if(want)bgm.play().catch(()=>{})});
-bgm.addEventListener("error",()=>{lab.textContent="Music unavailable";console.error("background-music.mp3 was not found next to index.html")});
-mus.onclick=()=>{if(bgm.paused){want=true;bgm.play().then(ui).catch(ui)}else{want=false;bgm.pause();ui()}};
+/* Main soundtrack: unlock from Enter, not from the opening cinematic. */
+const bgm=$("#bgm"),mus=$("#mus"),lab=mus.querySelector("span");
+bgm.volume=.5;bgm.muted=false;bgm.loop=true;bgm.preload="auto";
+const musicPaths=[...new Set([CONFIG.MUSIC_URL,"./background-music.mp3","./assets/background-music.mp3","./assets/audio/background-music.mp3","./music/background-music.mp3","./background_music.mp3","./Background-Music.mp3"].filter(Boolean).map(p=>new URL(p,document.baseURI).href))];
+let musicIndex=0,enteredMusic=false,want=true,musicFailed=false,needsGesture=false,playPending=false;
+const ui=()=>{
+ const on=!bgm.paused&&!bgm.muted&&!musicFailed;
+ mus.classList.toggle("on",on);mus.setAttribute("aria-pressed",String(on));
+ lab.textContent=musicFailed?"Music unavailable — retry":on?"Background music · ON":needsGesture?"Tap to enable music":enteredMusic&&want?"Loading music…":"Background music · OFF";
+ mus.title=musicFailed?"Check the MP3 filename and repository path, then click to retry":on?"Pause background music":"Play background music";
+};
+function selectMusic(i){musicIndex=i;musicFailed=false;playPending=false;needsGesture=false;bgm.src=musicPaths[i];bgm.load();ui()}
+function nextMusic(expected){
+ if(expected!==musicIndex||musicFailed)return;
+ if(musicIndex+1<musicPaths.length){selectMusic(musicIndex+1);if(enteredMusic&&want)startMusic()}
+ else{musicFailed=true;playPending=false;ui();console.warn("Background music not playable. Checked:",musicPaths)}
+}
+function startMusic(){
+ if(!enteredMusic||!want||musicFailed||playPending||!bgm.paused)return;
+ const i=musicIndex;playPending=true;needsGesture=false;bgm.muted=false;ui();
+ bgm.play().then(()=>{if(i!==musicIndex)return;playPending=false;if(!want)bgm.pause();ui()}).catch(err=>{
+  if(i!==musicIndex)return;playPending=false;
+  if(!want){ui();return}
+  if(err.name==="NotAllowedError"){needsGesture=true;ui()}
+  else if(err.name==="NotSupportedError"||bgm.error)nextMusic(i);
+  else{needsGesture=true;ui()}
+ });
+}
+bgm.addEventListener("error",()=>{if(bgm.error)nextMusic(musicIndex)});
+bgm.addEventListener("playing",()=>{playPending=false;needsGesture=false;if(!want)bgm.pause();ui()});
+bgm.addEventListener("pause",ui);
+bgm.addEventListener("canplay",()=>{if(enteredMusic&&want&&!needsGesture)startMusic()});
+mus.onclick=()=>{
+ if(musicFailed){want=true;selectMusic(0);startMusic();return}
+ if(!bgm.paused||playPending){want=false;bgm.pause();playPending=false;ui()}
+ else{want=true;startMusic()}
+};
+document.addEventListener("click",e=>{if(enteredMusic&&want&&needsGesture&&!e.target.closest("#mus,#enter"))startMusic()});
+selectMusic(0);
 
 /* Cinematic transitions, with reduced-motion support */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -142,13 +414,32 @@ function showView(id){
   refreshReveal();
   requestAnimationFrame(()=>{const h=$('#'+id+' h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});
 }
-async function travel(id){if(busy)return;busy=true;const t=$('#trans');
-  if(reduce.matches||document.body.classList.contains("fx-off")){showView(id);busy=false;return;}
-  t.classList.add('active');t.setAttribute('aria-hidden','true');
-  await new Promise(r=>setTimeout(r,380));showView(id);t.classList.add('exit');
-  await new Promise(r=>setTimeout(r,570));t.classList.remove('active','exit');t.setAttribute('aria-hidden','true');busy=false;
+async function travel(id, target){
+  if(busy)return;busy=true;
+  const t=$('#trans'),source=$('.view.on'),incoming=$('#'+id),intro=source.id==='intro';
+  document.body.classList.add('booted');document.body.classList.remove('booting','opening-shot');
+  const finishView=()=>{showView(id);if(target)go(target,true)};
+  if(reduce.matches||document.body.classList.contains('fx-off')){finishView();busy=false;return;}
+  const visual=intro?source.querySelector('.portal-core'):null,rect=visual?.getBoundingClientRect();
+  const x=rect?Math.max(12,Math.min(88,(rect.left+rect.width/2)/innerWidth*100)):50;
+  const y=rect?Math.max(15,Math.min(85,(rect.top+rect.height/2)/innerHeight*100)):50;
+  t.style.setProperty('--origin-x',x+'%');t.style.setProperty('--origin-y',y+'%');
+  t.dataset.tone=target==='festive'?'gold':id==='main'?'cyan':'blue';
+  $('#jumpLabel').textContent=target==='festive'?'SPECIAL RELEASE / DIWALI':id==='main'?'WORLD 01 / RHYTHM':id==='hub'?'THE MOD COLLECTION':'WORLD ENTRY SYSTEM';
+  $('#jumpName').textContent=target==='festive'?'The Festive Update':id==='main'?'Immersive Dancers':id==='hub'?'Choose your world':'Beyond the blocks';
+  source.classList.add('departing');t.classList.add('active');
+  try{
+    await new Promise(r=>setTimeout(r,730));
+    finishView();source.classList.remove('departing');
+    incoming.classList.add('arrival');
+    t.classList.add('exit');
+    await new Promise(r=>setTimeout(r,860));
+  }finally{
+    source.classList.remove('departing');t.classList.remove('active','exit');busy=false;
+    setTimeout(()=>incoming.classList.remove('arrival'),450);
+  }
 }
-$('#enter').onclick=()=>{if(busy)return;startMusic();travel('hub')};
+$('#enter').onclick=()=>{if(busy)return;enteredMusic=true;want=true;startMusic();travel('hub')};
 $('#openDancers').onclick=()=>{SFX.nav();travel('main')};
 $('.mod.dancers').addEventListener('click',e=>{if(!e.target.closest('button,a')){SFX.nav();travel('main')}});
 $$('[data-hub]').forEach(a=>a.onclick=e=>{e.preventDefault();SFX.nav();travel('hub')});
@@ -173,11 +464,11 @@ $("#wl").onclick=()=>{if(wished)return;wished=true;wdone();SFX.chime();wckSet();
   wab("hit").then(wshow).catch(()=>{})};
 
 /* pages */
-function go(p){const pg=["gallery","festive","discs"].includes(p)?"home":p;
+function go(p,instant=false){const pg=["gallery","festive","discs"].includes(p)?"home":p;
   ["home","download"].forEach(id=>$("#"+id).style.display=id===pg?"":"none");
   $$("#main nav a[data-go]").forEach(a=>a.classList.toggle("act",a.dataset.go===p));
   refreshReveal();
-  if(["gallery","festive","discs"].includes(p)){const target=p==="discs"?"disc-collection":p;setTimeout(()=>$("#"+target).scrollIntoView({behavior:reduce.matches||document.body.classList.contains("fx-off")?"instant":"smooth"}),30)}else window.scrollTo({top:0,behavior:"instant"})}
+  if(["gallery","festive","discs"].includes(p)){const target=p==="discs"?"disc-collection":p;setTimeout(()=>$("#"+target).scrollIntoView({behavior:instant||reduce.matches||document.body.classList.contains("fx-off")?"instant":"smooth"}),30)}else window.scrollTo({top:0,behavior:"instant"})}
 $$("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go)});
 
 /* gallery + fullscreen viewer */
@@ -256,7 +547,7 @@ if(fine.matches&&!reduce.matches){
 }
 const canvas=$('#embers'),ctx=canvas.getContext('2d');let cw=0,ch=0,particles=[];let last=0;
 function size(){const d=Math.min(devicePixelRatio||1,1.5);cw=innerWidth;ch=innerHeight;canvas.width=cw*d;canvas.height=ch*d;ctx.setTransform(d,0,0,d,0,0);particles=Array.from({length:Math.min(65,Math.floor(cw/20))},()=>({x:Math.random()*cw,y:Math.random()*ch,s:Math.random()*1.7+.4,v:Math.random()*14+5,a:Math.random()*.5+.12}))}
-if(ctx&&!reduce.matches){size();addEventListener('resize',size);function frame(t){const dt=Math.min((t-last)/1000||0,.05);last=t;if(!document.hidden&&!document.body.classList.contains('fx-off')&&document.body.dataset.world!=='main'){ctx.clearRect(0,0,cw,ch);for(const p of particles){p.y-=p.v*dt;p.x+=Math.sin(t*.0007+p.y*.02)*dt*6;if(p.y<0){p.y=ch;p.x=Math.random()*cw}ctx.fillStyle=`rgba(134,196,255,${p.a})`;ctx.fillRect(p.x,p.y,p.s,p.s)}}requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+if(ctx&&!reduce.matches){size();addEventListener('resize',size);function frame(t){const dt=Math.min((t-last)/1000||0,.05);last=t;if(!document.hidden&&!document.body.classList.contains('fx-off')&&!document.body.classList.contains('portal-flight')&&document.body.dataset.world!=='main'){ctx.clearRect(0,0,cw,ch);for(const p of particles){p.y-=p.v*dt;p.x+=Math.sin(t*.0007+p.y*.02)*dt*6;if(p.y<0){p.y=ch;p.x=Math.random()*cw}ctx.fillStyle=`rgba(134,196,255,${p.a})`;ctx.fillRect(p.x,p.y,p.s,p.s)}}requestAnimationFrame(frame)}requestAnimationFrame(frame)}
 function progress(){const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${max>0?scrollY/max:0})`};addEventListener('scroll',progress,{passive:true});
 // Gallery keyboard focus and navigation accessibility.
 const closeLB=()=>{lb.classList.remove('on');document.body.classList.remove('lightbox-open');const b=$('#gal button[data-i="'+cur+'"]');if(b)b.focus({preventScroll:true})};
@@ -284,6 +575,6 @@ document.querySelectorAll('img[data-art]').forEach(im=>{const fallback=()=>{im.s
 })();
 
 /* Festive spotlight navigation and gallery */
-$('#hubFestive').addEventListener('click',async()=>{if(busy)return;SFX.nav();await travel('main');if($('#main').classList.contains('on'))go('festive')});
+$('#hubFestive').addEventListener('click',async()=>{if(busy)return;SFX.nav();await travel('main','festive')});
 $$('[data-festive-frame]').forEach(btn=>btn.addEventListener('click',()=>{SFX.open();open(Number(btn.dataset.festiveFrame))}));
 </script></body></html>
