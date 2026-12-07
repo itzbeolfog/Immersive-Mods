@@ -222,7 +222,15 @@ body[data-world=moon]{--accent:#b1e8ff;--accent2:#83a9ff;--rgb:93,177,255;--line
 /* Moonfall: an animated blue-flame mantle surrounding the entire card. */
 #moonfall-card{--flame-x:76px;--flame-top:130px;--flame-bottom:58px;overflow:visible;z-index:2;border-color:#74bfff70!important;box-shadow:0 0 12px #359dff36,0 0 38px #126dff24,inset 0 0 18px #34aaff12!important}
 #moonfall-card .art,#moonfall-card .mod-shade,#moonfall-card .moon-card-sweep,#moonfall-card:after{border-radius:inherit;overflow:hidden}
-#moonfall-card .moon-card-sweep{clip-path:inset(0 round 15px)}
+/* Keep the reflection stationary and animate its paint, not its bounding box.
+   The exterior flame canvas remains outside the card and is intentionally unclipped. */
+#moonfall-card .moon-card-sweep{inset:0;overflow:hidden;clip-path:inset(0 round 14px);transform:none;background:linear-gradient(116deg,transparent 43%,#88dbff0c 47%,#c8f6ff22 50%,#88dbff0c 53%,transparent 57%) 100% 0 / 300% 100% no-repeat;animation:moonCardReflection 7s infinite;pointer-events:none}
+#moonfall-card:hover .moon-card-sweep{animation:moonCardReflection 1.6s infinite}
+/* Avoid a second, competing reflection on this card. Other cards are untouched. */
+#moonfall-card .mod-shade:before{content:none}
+@keyframes moonCardReflection{0%,24%{background-position:100% 0}57%,100%{background-position:0% 0}}
+.fx-off #moonfall-card .moon-card-sweep{display:none}
+@media(prefers-reduced-motion:reduce){#moonfall-card .moon-card-sweep{display:none}}
 #moonfall-card .moon-flame-fx{filter:drop-shadow(0 0 5px #187dff45);position:absolute;top:calc(-1 * var(--flame-top));left:calc(-1 * var(--flame-x));width:calc(100% + 2 * var(--flame-x));height:calc(100% + var(--flame-top) + var(--flame-bottom));pointer-events:none;z-index:3;max-width:none}
 #moonfall-card .body,#moonfall-card .badge,#moonfall-card .mod-num{z-index:5}
 #hub .mods{gap:28px;overflow:visible;padding-top:24px;padding-bottom:22px}
